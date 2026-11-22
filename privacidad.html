@@ -22,7 +22,7 @@
 <body>
 <main>
   <h1>Política de privacidad</h1>
-  <p class="meta">Menú familiar · Moxetas · Última actualización: 11 de noviembre de 2026</p>
+  <p class="meta">Menú familiar · Moxetas · Última actualización: 22 de noviembre de 2026</p>
 
   <div class="card">
     <strong>En pocas palabras:</strong> tus platos, menús, citas y datos de la familia se guardan en tu teléfono. No hay registro, ni publicidad, ni analítica, ni rastreadores.
@@ -38,6 +38,7 @@
     <li><strong>Citas</strong> (médicas, colegio, reuniones…): título, día, hora, sitio, para quién y notas.</li>
     <li><strong>Miembros de la familia</strong>: nombre, edad, sexo, peso, altura y actividad, para calcular las raciones y calorías.</li>
     <li><strong>Plan de salud</strong> (si lo rellenas): indicaciones de vuestro médico como sal, agua, proteína o medicación relacionada, para avisar de los platos que no convienen.</li>
+    <li><strong>Fotos de recetas</strong> (si las añades): la foto del papel o las capturas de una receta, reducidas, para poder consultarlas.</li>
     <li><strong>Preferencias</strong> (fondos, ajustes).</li>
   </ul>
   <p>Todo esto se guarda <strong>solo en el almacenamiento de tu teléfono</strong>. Sin conectar la familia, la app no envía ningún dato a ningún sitio.</p>
@@ -45,7 +46,8 @@
   <h2>Conectar la familia (opcional)</h2>
   <p>Si conectas los móviles de casa con un <em>código de familia</em>, los datos se copian a una base de datos de <strong>Google Firebase</strong> (servidores en Bélgica, Unión Europea) para que todos veáis lo mismo.</p>
   <ul>
-    <li>Antes de salir del teléfono, todo se <strong>cifra</strong> (AES-256-GCM) con una clave que sale del código de familia. En la nube solo hay textos cifrados: ni Moxetas ni Google pueden leer platos, citas, datos de la familia ni el plan de salud.</li>
+    <li>Antes de salir del teléfono, todo se <strong>cifra</strong> (AES-256-GCM) con una clave que sale del código de familia. En la nube solo hay textos cifrados: ni Moxetas ni Google pueden leer platos, citas, datos de la familia, el plan de salud ni las fotos de las recetas.</li>
+    <li>Las <strong>fotos de las recetas</strong> también se suben cifradas, para que los demás móviles de la familia puedan verlas. Al quitar una foto o borrar el plato, se borra también de la nube.</li>
     <li>Quien tenga el código puede verlo y cambiarlo todo. No lo compartas fuera de casa.</li>
   </ul>
 
@@ -59,7 +61,7 @@
   </ul>
 
   <h2>Importar con tu propia IA</h2>
-  <p>La opción «Desde foto o PDF» solo copia unas instrucciones. Eres tú quien las lleva a tu app de IA (ChatGPT, Claude, Gemini…) junto con la foto; esa app tiene su propia política de privacidad. Menú familiar no envía nada.</p>
+  <p>Las opciones «Desde foto o PDF» y «Receta desde foto, papel o web» solo preparan unas instrucciones (y, si tú lo eliges, te pasan la foto con el menú de compartir del teléfono). Eres tú quien las lleva a tu app de IA (ChatGPT, Claude, Gemini…) junto con la foto; esa app tiene su propia política de privacidad. Menú familiar no envía nada.</p>
 
   <h2>Compartir por WhatsApp</h2>
   <p>Al compartir el menú o la lista de platos, la app prepara un texto y lo envías tú con la app que elijas.</p>
@@ -93,14 +95,14 @@
 
   <h1 lang="en">Privacy policy (English)</h1>
   <div lang="en">
-    <p class="meta">Menú familiar (Family menu) · Moxetas · Last updated: 11 November 2026</p>
+    <p class="meta">Menú familiar (Family menu) · Moxetas · Last updated: 22 November 2026</p>
     <p><strong>In short:</strong> your dishes, menus, appointments and family details are stored on your phone only. No sign-up, no ads, no analytics, no trackers. Data only leaves the phone if you connect your family or turn on reminders, and it is <strong>end-to-end encrypted</strong>: only your family can read it, not us.</p>
     <ul>
       <li><strong>Controller</strong>: Moxetas, <a href="mailto:moxadcc@gmail.com">moxadcc@gmail.com</a>.</li>
-      <li><strong>Data</strong>: dishes, recipes, weekly menus, shopping list, appointments, family members (name, age, sex, weight, height, activity) and, if you fill it in, a health plan with your doctor's indications. All stored on your phone.</li>
-      <li><strong>Optional family sync</strong>: with a family code, data is copied to Google Firebase (servers in Belgium, EU), encrypted on the phone with AES-256-GCM using a key derived from the family code. Neither Moxetas nor Google can read it.</li>
+      <li><strong>Data</strong>: dishes, recipes, weekly menus, shopping list, appointments, family members (name, age, sex, weight, height, activity) and, if you fill it in, a health plan with your doctor's indications, and photos of recipes if you add them. All stored on your phone.</li>
+      <li><strong>Optional family sync</strong>: with a family code, data is copied to Google Firebase (servers in Belgium, EU), encrypted on the phone with AES-256-GCM using a key derived from the family code. Neither Moxetas nor Google can read it. Recipe photos are uploaded encrypted in the same way and deleted from the cloud when you remove them.</li>
       <li><strong>Optional reminders</strong>: we store the phone's push address, device type and one-way hashes of the family (and of a family member, if you choose so). Upcoming reminders are queued with their send time and encrypted text; our reminder service only forwards the encrypted text, which your phone decrypts.</li>
-      <li>AI import only copies instructions to use in your own AI app. Sharing to WhatsApp is done by you.</li>
+      <li>AI import (including recipes from a photo, paper or website) only prepares instructions, and the photo if you choose to share it, for your own AI app. Sharing to WhatsApp is done by you.</li>
       <li>We do not sell or share data. To delete your family's cloud data, email us your family code.</li>
       <li>The app is intended for adults (18+). Calories and health warnings are guidance only and are not medical advice.</li>
     </ul>

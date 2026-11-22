@@ -3,7 +3,7 @@
 // ---------- Datos guardados en el teléfono ----------
 
 const KEY = 'menu-familiar-v1';
-const APP_VERSION = 27;
+const APP_VERSION = 28;
 const COMIDAS = { comida: T('Comida'), cena: T('Cena') };
 const CAT = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
 
@@ -588,6 +588,7 @@ function renderDishes(main, same) {
           <button type="submit" class="btn primary grow">${T('Añadir')}</button>
           <button type="button" class="btn grow" id="bulk">${T('Pegar una lista')}</button>
         </div>
+        <button type="button" class="btn" id="from-photo">📷 ${T('Receta desde foto, papel o web')}</button>
       </form>
       <div class="region" id="dish-region"></div>`;
     const pressCat = (v) => main.querySelectorAll('#add-cats .chip').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === v));
@@ -608,6 +609,7 @@ function renderDishes(main, same) {
       toast(`${CAT[c].emoji} ${T('Añadido a {tipo}', { tipo: CAT[c].nombre })}`);
     };
     $('#bulk').onclick = openBulk;
+    $('#from-photo').onclick = () => abrirImportarReceta();
   }
 
   const groups = CATEGORIAS.map((c) => ({ c, items: state.dishes.filter((d) => d.cat === c.id).sort((a, b) => nombrePlato(a.name).localeCompare(nombrePlato(b.name), LOCALE)) }));
@@ -624,6 +626,7 @@ function renderDishes(main, same) {
             ${dibujo(d.name, d.cat)}
             <span class="tile-name">${esc(nombrePlato(d.name))}</span>
             ${d.fav ? `<span class="tile-fav" aria-label="${T('Favorito')}">⭐</span>` : ''}
+            ${d.fotos?.length ? `<span class="tile-foto" aria-label="${T('Con foto de la receta')}">📷</span>` : ''}
             ${recipeFor(d.name) ? '' : `<span class="tile-badge">${T('sin receta')}</span>`}
             ${healthIcons(d.name) ? `<span class="tile-health" aria-label="${T('Con moderación para quien tiene plan de salud')}">${healthIcons(d.name)}</span>` : ''}
           </button>`).join('')}</div>
@@ -692,6 +695,7 @@ function openDish(id) {
     $('#ed-del').onclick = () => {
       if (!confirm(T('¿Borrar «{nombre}»?', { nombre: d.name }))) return;
       state.dishes = state.dishes.filter((x) => x.id !== d.id);
+      (d.fotos || []).forEach((id) => Fotos.borrar(id));
       save(); closeSheet(); render();
     };
   };

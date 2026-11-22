@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra aunque no haya cobertura.
 // Cambia el número de CACHE cada vez que se publique una versión nueva.
-const CACHE = 'menu-familiar-v27';
+const CACHE = 'menu-familiar-v28';
 const FILES = [
   './',
   'index.html',
@@ -10,6 +10,8 @@ const FILES = [
   'avisos.js',
   'compra.js',
   'recetas.js',
+  'fotos.js',
+  'importar.js',
   'dibujos.js',
   'miembros.js',
   'citas.js',

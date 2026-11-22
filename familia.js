@@ -21,7 +21,7 @@ const FIREBASE_DB_FAMILIA = 'https://moxetas-casa-default-rtdb.europe-west1.fire
 const FIREBASE_DB_PUBLICA = 'https://moxetas-familias-default-rtdb.europe-west1.firebasedatabase.app';
 const FIREBASE_DB_ANTIGUA = 'https://menu-familiar-a2424-default-rtdb.europe-west1.firebasedatabase.app';
 const dbFor = (code) => (String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').startsWith('1') ? FIREBASE_DB_PUBLICA : FIREBASE_DB_FAMILIA);
-const FAMILIA_VERSION = 27;
+const FAMILIA_VERSION = 28;
 
 const Familia = (() => {
   const LS = 'menu-familiar-sync';
@@ -69,7 +69,9 @@ const Familia = (() => {
       .then((k) => crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: te.encode(SALT), info: te.encode('datos') }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']));
     return keyCache[clean];
   }
-  const b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  // Por trozos: con las fotos, pasar todos los bytes de golpe a fromCharCode desborda la pila
+  const bin = (bytes) => { let t = ''; for (let i = 0; i < bytes.length; i += 32768) t += String.fromCharCode(...bytes.subarray(i, i + 32768)); return t; };
+  const b64u = (bytes) => btoa(bin(bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
   async function seal(value) {
     const key = await familyKey(info.code);
@@ -636,5 +638,5 @@ const Familia = (() => {
     return res.json();
   }
 
-  return { start, changed, retry, card, bind, openJoin, raw, get active() { return !!info.code; }, get code() { return info.code || null; }, get online() { return status === 'online'; } };
+  return { start, changed, retry, card, bind, openJoin, raw, seal: (v) => seal(v), unseal: (x) => open(x), get active() { return !!info.code; }, get code() { return info.code || null; }, get online() { return status === 'online'; } };
 })();

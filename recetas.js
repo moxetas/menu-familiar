@@ -782,13 +782,17 @@ function openRecipe(name, opts = {}) {
         <p><strong>${T('Este plato todavía no tiene receta.')}</strong></p>
         <p class="small">${T('Escríbela una vez, con las cantidades para 4 personas, y la app calculará las calorías y ajustará las cantidades a quien coma.')}</p>
         ${dish && base ? `<button type="button" class="btn primary" id="rc-base">📋 ${T('Empezar con la de «{nombre}»', { nombre: esc(nombrePlato(base)) })}</button>` : ''}
-        ${dish ? `<button type="button" class="btn ${base ? '' : 'primary'}" id="rc-write">✍️ ${T('Escribirla desde cero')}</button>` : ''}
+        ${dish ? `<button type="button" class="btn ${base || dish.fotos?.length ? '' : 'primary'}" id="rc-write">✍️ ${T('Escribirla desde cero')}</button>` : ''}
+        ${dish ? `<button type="button" class="btn" id="rc-import">📷 ${T('Desde foto, papel o web')}</button>` : ''}
       </div>
+      ${fotosBloque(dish)}
       ${dish ? `<button type="button" class="btn" id="rc-dish">${T('Editar el plato')}</button>` : ''}
     `);
     bindBack();
     $('#rc-base')?.addEventListener('click', () => openRecipeEditor(dish.id, base));
     $('#rc-write')?.addEventListener('click', () => openRecipeEditor(dish.id, null, true));
+    $('#rc-import')?.addEventListener('click', () => abrirImportarReceta({ dish }));
+    bindFotos(dish, () => openRecipe(name, opts));
     $('#rc-dish')?.addEventListener('click', () => openDish(dish.id));
     return;
   }
@@ -844,6 +848,7 @@ function openRecipe(name, opts = {}) {
     <h4 class="steps-title">${T('Preparación')}</h4>
     <ol class="steps">${(recipe.mine || !recipe.key ? recipe.pasos : pasosReceta(recipe.key, recipe.pasos)).filter(Boolean).map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
     ${recipe.mine ? `<p class="muted small">${T('Esta es vuestra receta.')}</p>` : ''}
+    ${fotosBloque(dish)}
     <div class="row">
       ${dish ? `<button type="button" class="btn grow" id="rc-edit">✏️ ${recipe.mine ? T('Cambiar la receta') : T('Hacerla a nuestra manera')}</button>` : ''}
       ${dish ? `<button type="button" class="btn grow" id="rc-dish">${T('Editar el plato')}</button>` : ''}
@@ -853,6 +858,36 @@ function openRecipe(name, opts = {}) {
   bindWho($('#sheet'), who, 'rw', () => { opts.onChange?.(); openRecipe(name, opts); });
   $('#rc-edit')?.addEventListener('click', () => openRecipeEditor(dish.id));
   $('#rc-dish')?.addEventListener('click', () => openDish(dish.id));
+  bindFotos(dish, () => openRecipe(name, opts));
+}
+
+// Fotos de la receta: verlas, añadir más o quitarlas
+function fotosBloque(dish) {
+  if (!dish) return '';
+  return `<div class="fotos-receta">
+    <h4 class="steps-title">📷 ${T('Fotos de la receta')}</h4>
+    ${fotosDe(dish, true) || `<p class="muted small">${T('Puedes guardar aquí la foto del papel o las capturas de la receta.')}</p>`}
+    <label class="btn small ir-file">➕ ${T('Añadir una foto')}<input type="file" id="rc-foto" accept="image/*" multiple hidden></label>
+  </div>`;
+}
+function bindFotos(dish, redraw) {
+  if (!dish) return;
+  const sheet = $('#sheet');
+  Fotos.pintar(sheet);
+  $('#rc-foto')?.addEventListener('change', async (e) => {
+    for (const file of [...e.target.files].slice(0, 6)) {
+      try { (dish.fotos ||= []).push(await Fotos.guardar(await Fotos.reducir(file))); } catch (err) { toast(T('No he podido abrir esa foto')); }
+    }
+    save(); render(); redraw();
+  });
+  sheet.querySelectorAll('[data-quitar-foto]').forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    if (!confirm(T('¿Quitar esta foto?'))) return;
+    dish.fotos = (dish.fotos || []).filter((x) => x !== b.dataset.quitarFoto);
+    if (!dish.fotos.length) delete dish.fotos;
+    Fotos.borrar(b.dataset.quitarFoto);
+    save(); render(); redraw();
+  });
 }
 
 function openRecipeEditor(id, baseName, blank) {
@@ -867,6 +902,7 @@ function openRecipeEditor(id, baseName, blank) {
       <label class="field grow">${T('Personas')}<input type="number" id="re-pers" min="1" max="20" value="${base.personas || 4}" inputmode="numeric"></label>
       <label class="field grow">${T('Tiempo')}<input type="text" id="re-time" value="${esc(base.key ? tiempoReceta(base.tiempo || '') : base.tiempo || '')}" placeholder="${T('Ej.: 45 min')}"></label>
     </div>
+    <button type="button" class="btn small" id="re-import">📷 ${T('Rellenar desde foto, papel o web')}</button>
     <label class="field">${T('Ingredientes, uno por línea, con su cantidad')}
       <textarea id="re-ing" placeholder="400 g lentejas&#10;2 zanahorias&#10;1 cebolla&#10;3 dientes ajo&#10;2 cdas aceite de oliva&#10;sal">${esc(base.ing.join('\n'))}</textarea>
     </label>
@@ -879,6 +915,7 @@ function openRecipeEditor(id, baseName, blank) {
       ${dish.recipe ? `<button type="button" class="btn danger" id="re-del">${original ? T('Volver a la original') : T('Borrar receta')}</button>` : ''}
     </div>
   `);
+  $('#re-import').onclick = () => abrirImportarReceta({ dish });
   const lines = (t) => t.split('\n').map((l) => l.replace(/^\s*(\d+[.)-]|[-•*·])\s*/, '').trim()).filter(Boolean);
   $('#re-ok').onclick = () => {
     const ing = lines($('#re-ing').value);
