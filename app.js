@@ -3,7 +3,7 @@
 // ---------- Datos guardados en el teléfono ----------
 
 const KEY = 'menu-familiar-v1';
-const APP_VERSION = 28;
+const APP_VERSION = 29;
 const COMIDAS = { comida: T('Comida'), cena: T('Cena') };
 const CAT = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
 
